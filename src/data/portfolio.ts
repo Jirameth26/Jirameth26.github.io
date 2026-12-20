@@ -96,7 +96,7 @@ export const portfolioData = {
       badge: "AI / ML · Team Project",
       period: "Academic Project",
       highlight: "95% Confidence Threshold",
-      image: "/projects/smartbin.jpg",
+      image: "/projects/smartbin-og.jpg",
       url: "https://github.com/Jirameth26/SmartRecyclingBin",
       description:
         "Real-time waste classification system using MobileNetV2 and OpenCV with an interactive Streamlit interface to accurately separate recyclable and non-recyclable items.",

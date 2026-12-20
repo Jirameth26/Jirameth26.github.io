@@ -252,8 +252,7 @@ export const portfolioData = {
         },
         {
           name: "AWS (Foundations)",
-          iconUrl:
-            "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+          iconUrl: "/logos/aws.svg",
         },
       ] satisfies SkillItem[],
     },

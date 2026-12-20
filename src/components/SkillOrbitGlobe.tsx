@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { portfolioData } from "@/data/portfolio";
+import { ORBIT_SKILLS } from "@/data/portfolio";
 
 interface OrbitSkill {
   id: string;
@@ -112,13 +112,7 @@ export default function SkillOrbitGlobe() {
   const [isDragging, setIsDragging] = useState(false);
 
   const skills: OrbitSkill[] = useMemo(() => {
-    const flat = portfolioData.skillGroups.flatMap((group) =>
-      group.items.map((item) => ({
-        name: item.name,
-        category: group.title,
-        iconUrl: item.iconUrl,
-      })),
-    );
+    const flat = ORBIT_SKILLS;
 
     const perRing: OrbitSkill[][] = [[], [], []];
     flat.forEach((item, idx) => {
@@ -621,7 +615,7 @@ export default function SkillOrbitGlobe() {
   return (
     <div
       ref={containerRef}
-      className="relative mx-auto h-[360px] w-full max-w-[1080px] select-none sm:h-[580px] lg:h-[700px]"
+      className="relative mx-auto mt-10 h-[340px] w-full select-none sm:h-[420px] lg:h-[460px]"
     >
       <canvas
         ref={canvasRef}

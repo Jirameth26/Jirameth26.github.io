@@ -1,87 +1,45 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Plus_Jakarta_Sans, Unbounded } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
-const unbounded = Unbounded({
-  subsets: ["latin"],
-  variable: "--font-display",
+  weight: ["300", "400", "600", "700"],
+  variable: "--font-inter",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://jirameth26.github.io"),
+  title: "Jirameth Juikumjorn — Computer Science Student",
+  description:
+    "Jirameth Juikumjorn is a Computer Science student at RMUTT building offline-first mobile pipelines, applied machine learning models, and structured full-stack web systems.",
   alternates: {
     canonical: "/",
   },
-  title: "Jirameth Juikumjorn — Computer Science & ML Portfolio",
-  description:
-    "Portfolio of Jirameth Juikumjorn, third-year Computer Science student at RMUTT focused on Machine Learning, model training, and software development.",
   openGraph: {
-    type: "website",
-    url: "https://jirameth26.github.io",
-    title: "Jirameth Juikumjorn — Computer Science & ML Portfolio",
+    title: "Jirameth Juikumjorn — Computer Science Student",
     description:
-      "Third-year CS student at RMUTT focused on Machine Learning, model training, EVSense TH, SmartRecyclingBin, and FoundIT.",
+      "Applied machine learning, offline-first data pipelines, and full-stack software engineering.",
+    url: "https://jirameth26.github.io",
     siteName: "Jirameth Juikumjorn",
     images: [
       {
         url: "/og-card.jpg",
         width: 1200,
-        height: 675,
-        alt: "Jirameth Juikumjorn — Portfolio Preview",
+        height: 630,
+        alt: "Jirameth Juikumjorn — Software & ML Portfolio",
       },
     ],
+    type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jirameth Juikumjorn — Computer Science & ML Portfolio",
+    title: "Jirameth Juikumjorn — Computer Science Student",
     description:
-      "Computer Science Student @ RMUTT · Machine Learning & Software Development Portfolio.",
+      "Applied machine learning, offline-first data pipelines, and full-stack software engineering.",
     images: ["/og-card.jpg"],
   },
-};
-
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Jirameth Juikumjorn",
-  url: "https://jirameth26.github.io/",
-  image: "https://jirameth26.github.io/avatar.jpg",
-  jobTitle: "Computer Science Student",
-  email: "mailto:jirameth.juikumjorn@gmail.com",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Pathum Thani",
-    addressCountry: "TH",
-  },
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "Rajamangala University of Technology Thanyaburi (RMUTT)",
-  },
-  sameAs: ["https://github.com/Jirameth26"],
-  knowsAbout: [
-    "Machine Learning",
-    "Python",
-    "FastAPI",
-    "TensorFlow",
-    "OpenCV",
-    "SQL",
-    "Software Engineering",
-  ],
 };
 
 export default function RootLayout({
@@ -89,19 +47,41 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Jirameth Juikumjorn",
+    url: "https://jirameth26.github.io",
+    sameAs: ["https://github.com/Jirameth26"],
+    jobTitle: "Computer Science Student",
+    affiliation: {
+      "@type": "CollegeOrUniversity",
+      name: "Rajamangala University of Technology Thanyaburi (RMUTT)",
+    },
+    knowsAbout: [
+      "Machine Learning",
+      "Software Development",
+      "Python",
+      "FastAPI",
+      "Flutter",
+      "SQL",
+    ],
+  };
+
   return (
-    <html
-      lang="en"
-      className={`${plusJakartaSans.variable} ${ibmPlexMono.variable} ${unbounded.variable} scroll-smooth`}
-    >
+    <html lang="en" className={`${inter.variable} dark`}>
       <head>
-        <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+        <link
+          rel="preconnect"
+          href="https://cdn.jsdelivr.net"
+          crossOrigin="anonymous"
+        />
+      </head>
+      <body className="bg-[#0F1D33] text-[#94A3B8] antialiased selection:bg-[#7DD3FC]/25 selection:text-[#E0F2FE]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-      </head>
-      <body className="antialiased bg-[#04060b] text-[#ffffff] selection:bg-[#1B365D] selection:text-[#ffffff]">
         {children}
       </body>
     </html>

@@ -1,5 +1,11 @@
-import PortfolioView from "@/components/PortfolioView";
+import PortfolioApp from "@/components/PortfolioApp";
+import SpotlightCursor from "@/components/SpotlightCursor";
 
-export default function HomePage() {
-  return <PortfolioView />;
+export default function Home() {
+  return (
+    <>
+      <SpotlightCursor />
+      <PortfolioApp />
+    </>
+  );
 }

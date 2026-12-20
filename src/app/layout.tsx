@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     siteName: "Jirameth Juikumjorn",
     images: [
       {
-        url: "/projects/evsense.jpg",
+        url: "/og-card.jpg",
         width: 1200,
         height: 675,
         alt: "Jirameth Juikumjorn — Portfolio Preview",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title: "Jirameth Juikumjorn — Computer Science & ML Portfolio",
     description:
       "Computer Science Student @ RMUTT · Machine Learning & Software Development Portfolio.",
-    images: ["/projects/evsense.jpg"],
+    images: ["/og-card.jpg"],
   },
 };
 

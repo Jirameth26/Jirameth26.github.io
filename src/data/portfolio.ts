@@ -46,13 +46,6 @@ export const portfolioData = {
     { name: "Japanese", level: "Basic (Listening & Speaking)" },
   ],
 
-  keySpecs: [
-    { value: "Year 3", label: "B.Sc. Computer Science", sub: "RMUTT" },
-    { value: "3", label: "Core Projects", sub: "ML, Vision & Full-Stack" },
-    { value: "95%", label: "Confidence Gate", sub: "SmartRecyclingBin" },
-    { value: "2026", label: "EVSense TH", sub: "Senior Project · ML" },
-  ] as const,
-
   featuredProject: {
     id: "evsense-th",
     name: "EVSense TH",

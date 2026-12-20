@@ -311,28 +311,6 @@ export default function PortfolioView() {
             </div>
           </RevealCard>
 
-          {/* ROW 1.5: APPLE KEY-SPECS METRIC STRIP (12 cols) */}
-          <RevealCard className="lg:col-span-12" delayMs={120}>
-            <div className="grid grid-cols-2 divide-y divide-black/[0.06] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-              {portfolioData.keySpecs.map((spec) => (
-                <div
-                  key={spec.label}
-                  className="flex flex-col justify-center px-6 py-5 text-center sm:px-7"
-                >
-                  <div className="text-[24px] font-bold tracking-[-0.03em] text-[#1B365D] sm:text-[26px]">
-                    {spec.value}
-                  </div>
-                  <div className="mt-0.5 text-[12.5px] font-semibold text-[#1D1D1F]">
-                    {spec.label}
-                  </div>
-                  <div className="mt-0.5 text-[11px] text-[#6E6E73]">
-                    {spec.sub}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </RevealCard>
-
           {/* ROW 2: FEATURED SENIOR PROJECT — EVSense TH WITH OMODA C5 EV VISUAL (12 cols) */}
           <RevealCard
             id="projects"

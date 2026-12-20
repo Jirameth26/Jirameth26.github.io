@@ -130,11 +130,21 @@ export default function PortfolioView() {
   );
   const [showCvModal, setShowCvModal] = useState(false);
 
-  // Pure-Typography Universe Preloader: zero per-frame JS overhead, exits smoothly once ready
+  // Pure-Typography Universe Preloader: fast (~1.15s) for LCP, once per session
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setLoaderDone(true);
       return;
+    }
+
+    try {
+      if (window.sessionStorage.getItem("jirameth_intro_seen") === "1") {
+        setLoaderDone(true);
+        return;
+      }
+      window.sessionStorage.setItem("jirameth_intro_seen", "1");
+    } catch {
+      // ignore storage errors in private mode
     }
 
     const prevOverflow = document.body.style.overflow;
@@ -152,7 +162,7 @@ export default function PortfolioView() {
       document.body.style.overflow = prevOverflow;
       finishTimer = setTimeout(() => {
         setLoaderDone(true);
-      }, 650);
+      }, 520);
     };
 
     const onLoad = () => {
@@ -167,11 +177,11 @@ export default function PortfolioView() {
     const minTimer = setTimeout(() => {
       minElapsed = true;
       if (pageLoaded) triggerExit();
-    }, 1750);
+    }, 1150);
 
     const maxTimer = setTimeout(() => {
       triggerExit();
-    }, 2600);
+    }, 1900);
 
     return () => {
       clearTimeout(minTimer);
@@ -403,6 +413,14 @@ export default function PortfolioView() {
 
   return (
     <div id="top" className="relative min-h-screen w-full text-white">
+      {/* Accessible Skip Link for keyboard & screen-reader users */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-[10px] focus:border focus:border-[#82b4f8]/60 focus:bg-[#0b1730] focus:px-4 focus:py-2 focus:text-[13px] focus:font-medium focus:text-white"
+      >
+        Skip to main content
+      </a>
+
       {/* Laocoon-inspired WebGL Liquid-Metal Shader + Drifting Sparks */}
       <LaocoonBackground />
 
@@ -475,7 +493,7 @@ export default function PortfolioView() {
           style={{ opacity: isScrolled || mobileMenuOpen ? 1 : 0 }}
         />
 
-        <div className="relative mx-auto flex h-[76px] w-full max-w-[1280px] items-center justify-between gap-6 px-6 sm:h-[84px] sm:px-10 lg:px-12">
+        <div className="relative mx-auto flex h-20 w-full max-w-[1280px] items-center justify-between gap-6 px-6 sm:px-10 lg:px-12">
           <a
             href="#top"
             onClick={() => setMobileMenuOpen(false)}
@@ -701,7 +719,7 @@ export default function PortfolioView() {
       </section>
 
       {/* MAIN FULL-BLEED SECTIONS */}
-      <main className="relative z-10 w-full">
+      <main id="main-content" className="relative z-10 w-full">
         {/* BIG FAINT EDITORIAL MARQUEE BETWEEN HERO & ABOUT ME (nikhileshraju.me style) */}
         <div aria-hidden="true" className="relative w-full py-4">
           <div className="marquee-mask overflow-hidden py-6 sm:py-8">
@@ -738,10 +756,10 @@ export default function PortfolioView() {
         >
           <div className="mx-auto w-full max-w-[1280px]">
             <div data-reveal="up" className="text-center">
-              <div className="font-mono-meta text-[12px] uppercase tracking-[0.14em] text-[#82b4f8]">
+              <div className="font-mono-meta text-[13px] text-[#82b4f8]">
                 Get to know me
               </div>
-              <h2 className="mt-1.5 text-[32px] font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-[40px]">
+              <h2 className="mt-2 text-[32px] font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-[40px]">
                 About me
               </h2>
               <div className="mx-auto mt-3 h-1 w-14 rounded-full bg-gradient-to-r from-[#1B365D] to-[#82b4f8]" />
@@ -886,10 +904,10 @@ export default function PortfolioView() {
         >
           <div className="mx-auto w-full max-w-[1280px]">
             <div data-reveal="up" className="text-center">
-              <div className="font-mono-meta text-[12px] uppercase tracking-[0.14em] text-[#82b4f8]">
+              <div className="font-mono-meta text-[13px] text-[#82b4f8]">
                 Portfolio
               </div>
-              <h2 className="mt-1.5 text-[32px] font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-[40px]">
+              <h2 className="mt-2 text-[32px] font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-[40px]">
                 Selected projects
               </h2>
               <div className="mx-auto mt-3 h-1 w-14 rounded-full bg-gradient-to-r from-[#1B365D] to-[#82b4f8]" />
@@ -1199,10 +1217,10 @@ export default function PortfolioView() {
         >
           <div className="mx-auto w-full max-w-[1280px]">
             <div data-reveal="up" className="text-center">
-              <div className="font-mono-meta text-[12px] uppercase tracking-[0.14em] text-[#82b4f8]">
+              <div className="font-mono-meta text-[13px] text-[#82b4f8]">
                 Expertise
               </div>
-              <h2 className="mt-1.5 text-[30px] font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-[38px]">
+              <h2 className="mt-2 text-[30px] font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-[38px]">
                 Technical skills
               </h2>
               <div className="mx-auto mt-3 h-1 w-14 rounded-full bg-gradient-to-r from-[#1B365D] to-[#82b4f8]" />
@@ -1274,10 +1292,10 @@ export default function PortfolioView() {
         >
           <div className="mx-auto w-full max-w-[1280px]">
             <div data-reveal="up" className="text-center">
-              <div className="font-mono-meta text-[12px] uppercase tracking-[0.14em] text-[#82b4f8]">
+              <div className="font-mono-meta text-[13px] text-[#82b4f8]">
                 Academic background
               </div>
-              <h2 className="mt-1.5 text-[30px] font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-[38px]">
+              <h2 className="mt-2 text-[30px] font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-[38px]">
                 Education
               </h2>
               <div className="mx-auto mt-3 h-1 w-14 rounded-full bg-gradient-to-r from-[#1B365D] to-[#82b4f8]" />
@@ -1358,10 +1376,10 @@ export default function PortfolioView() {
         >
           <div className="mx-auto w-full max-w-[1280px]">
             <div data-reveal="up" className="text-center">
-              <div className="font-mono-meta text-[12px] uppercase tracking-[0.14em] text-[#82b4f8]">
+              <div className="font-mono-meta text-[13px] text-[#82b4f8]">
                 Credentials
               </div>
-              <h2 className="mt-1.5 text-[30px] font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-[38px]">
+              <h2 className="mt-2 text-[30px] font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-[38px]">
                 Certifications &amp; activities
               </h2>
               <div className="mx-auto mt-3 h-1 w-14 rounded-full bg-gradient-to-r from-[#1B365D] to-[#82b4f8]" />
@@ -1489,10 +1507,10 @@ export default function PortfolioView() {
         >
           <div className="mx-auto w-full max-w-[1280px]">
             <div data-reveal="up" className="text-center">
-              <div className="font-mono-meta text-[12px] uppercase tracking-[0.14em] text-[#82b4f8]">
+              <div className="font-mono-meta text-[13px] text-[#82b4f8]">
                 Get in touch
               </div>
-              <h2 className="mt-1.5 text-[30px] font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-[38px]">
+              <h2 className="mt-2 text-[30px] font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-[38px]">
                 Contact
               </h2>
               <div className="mx-auto mt-3 h-1 w-14 rounded-full bg-gradient-to-r from-[#1B365D] to-[#82b4f8]" />

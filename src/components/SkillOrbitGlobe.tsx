@@ -205,11 +205,14 @@ export default function SkillOrbitGlobe() {
     let orbitTime = 0;
 
     const handlePointerDown = (e: PointerEvent) => {
+      // On touch devices, let vertical swipes scroll the page natively (touch-pan-y)
       dragging = true;
       setIsDragging(true);
       lastPtrX = e.clientX;
       lastPtrY = e.clientY;
-      canvas.setPointerCapture(e.pointerId);
+      if (e.pointerType === "mouse") {
+        canvas.setPointerCapture(e.pointerId);
+      }
     };
 
     const handlePointerMove = (e: PointerEvent) => {
@@ -222,10 +225,18 @@ export default function SkillOrbitGlobe() {
         const dy = e.clientY - lastPtrY;
         lastPtrX = e.clientX;
         lastPtrY = e.clientY;
-        rotY += dx * 0.0065;
-        rotX = Math.max(-1.1, Math.min(1.1, rotX + dy * 0.0065));
-        velY = dx * 0.003;
-        velX = dy * 0.003;
+
+        if (e.pointerType === "touch") {
+          // Only spin horizontally on touch so vertical scroll never gets trapped
+          rotY += dx * 0.008;
+          velY = dx * 0.0035;
+        } else {
+          rotY += dx * 0.0065;
+          rotX = Math.max(-1.1, Math.min(1.1, rotX + dy * 0.0065));
+          velY = dx * 0.003;
+          velX = dy * 0.003;
+        }
+
         if (hoveredId !== null) {
           hoveredId = null;
           setHovered(null);
@@ -610,12 +621,12 @@ export default function SkillOrbitGlobe() {
   return (
     <div
       ref={containerRef}
-      className="relative mx-auto h-[540px] w-full max-w-[1080px] select-none sm:h-[640px] lg:h-[720px]"
+      className="relative mx-auto h-[360px] w-full max-w-[1080px] select-none sm:h-[580px] lg:h-[700px]"
     >
       <canvas
         ref={canvasRef}
         aria-label="Interactive 3D skill orbit globe"
-        className={`h-full w-full touch-none ${
+        className={`h-full w-full touch-pan-y ${
           isDragging ? "cursor-grabbing" : "cursor-grab"
         }`}
       />

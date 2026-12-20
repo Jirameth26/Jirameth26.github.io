@@ -24,6 +24,9 @@ const unbounded = Unbounded({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://jirameth26.github.io"),
+  alternates: {
+    canonical: "/",
+  },
   title: "Jirameth Juikumjorn — Computer Science & ML Portfolio",
   description:
     "Portfolio of Jirameth Juikumjorn, third-year Computer Science student at RMUTT focused on Machine Learning, model training, and software development.",
@@ -52,6 +55,35 @@ export const metadata: Metadata = {
   },
 };
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Jirameth Juikumjorn",
+  url: "https://jirameth26.github.io/",
+  image: "https://jirameth26.github.io/avatar.jpg",
+  jobTitle: "Computer Science Student",
+  email: "mailto:jirameth.juikumjorn@gmail.com",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Pathum Thani",
+    addressCountry: "TH",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Rajamangala University of Technology Thanyaburi (RMUTT)",
+  },
+  sameAs: ["https://github.com/Jirameth26"],
+  knowsAbout: [
+    "Machine Learning",
+    "Python",
+    "FastAPI",
+    "TensorFlow",
+    "OpenCV",
+    "SQL",
+    "Software Engineering",
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -62,6 +94,13 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakartaSans.variable} ${ibmPlexMono.variable} ${unbounded.variable} scroll-smooth`}
     >
+      <head>
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+      </head>
       <body className="antialiased bg-[#04060b] text-[#ffffff] selection:bg-[#1B365D] selection:text-[#ffffff]">
         {children}
       </body>

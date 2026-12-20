@@ -46,7 +46,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} scroll-smooth`}>
-      <body className="antialiased bg-[#EEF2F7] text-[#1D1D1F] selection:bg-[#1B365D]/15 selection:text-[#1B365D]">
+      <body className="antialiased bg-[#F5F5F7] text-[#1D1D1F] selection:bg-[#1B365D]/15 selection:text-[#1B365D]">
         {children}
       </body>
     </html>

@@ -98,6 +98,7 @@ export const portfolioData = {
       highlight: "95% Confidence Threshold",
       image: "/projects/smartbin-og.jpg",
       url: "https://github.com/Jirameth26/SmartRecyclingBin",
+      liveUrl: "https://smartrecyclingbin.streamlit.app/",
       description:
         "Real-time waste classification system using MobileNetV2 and OpenCV with an interactive Streamlit interface to accurately separate recyclable and non-recyclable items.",
       tech: ["Python", "MobileNetV2", "OpenCV", "TensorFlow / Keras", "Streamlit"],

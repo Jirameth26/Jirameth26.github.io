@@ -608,11 +608,11 @@ export default function PortfolioView() {
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
                         <h3 className="text-[15px] font-semibold text-[#1D1D1F]">
                           {edu.institution}
                         </h3>
-                        <span className="rounded-full border border-white/90 bg-white/75 px-2.5 py-0.5 text-[11.5px] font-medium text-[#5A6270]">
+                        <span className="shrink-0 whitespace-nowrap text-[12px] font-medium text-[#6E6E73]">
                           {edu.period}
                         </span>
                       </div>

@@ -1,22 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#254B82" />
-      <stop offset="100%" stop-color="#1B365D" />
+      <stop offset="0%" stop-color="#1B365D" />
+      <stop offset="55%" stop-color="#102242" />
+      <stop offset="100%" stop-color="#060d1c" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#bfe0ff" />
+      <stop offset="100%" stop-color="#5b94eb" />
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="16" fill="url(#bg)" />
-  <text
-    x="50%"
-    y="53%"
-    dominant-baseline="middle"
-    text-anchor="middle"
-    fill="#FFFFFF"
-    font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif"
-    font-size="27"
-    font-weight="700"
-    letter-spacing="-1"
-  >
-    JJ
-  </text>
+  <rect
+    x="1.5"
+    y="1.5"
+    width="61"
+    height="61"
+    rx="14.5"
+    fill="none"
+    stroke="rgba(130,180,248,0.35)"
+    stroke-width="1.5"
+  />
+  <!-- Bold geometric Unbounded-inspired J monogram (pure vector, never falls back to system font) -->
+  <path
+    d="M36 16h10v20.5C46 44.8 40.4 49 31.2 49c-7.4 0-12.5-3.2-14.2-8.7l8.7-2.8c.9 2.4 2.7 3.7 5.4 3.7 3.3 0 4.9-1.7 4.9-5.1V16Z"
+    fill="#ffffff"
+  />
+  <!-- Luminous sapphire spark dot -->
+  <circle cx="21" cy="21" r="4.2" fill="url(#accent)" />
 </svg>

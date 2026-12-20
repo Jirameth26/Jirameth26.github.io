@@ -23,6 +23,18 @@ export interface SkillItem {
   fallbackIcon?: "database" | "workflow";
 }
 
+export interface CertificationItem {
+  title: string;
+  issuer: string;
+  meta: string;
+  issued?: string;
+  credentialId?: string;
+  imagePath?: string;
+  pdfPath?: string;
+  verifyUrl?: string;
+  verifyLabel?: string;
+}
+
 export const portfolioData = {
   name: "Jirameth Juikumjorn",
   shortName: "Jirameth",
@@ -260,18 +272,32 @@ export const portfolioData = {
 
   certifications: [
     {
+      title: "AWS Academy Graduate — Machine Learning Foundations",
+      issuer: "AWS Academy",
+      meta: "Training Badge · 20 hours completed",
+      issued: "Oct 2026",
+      imagePath: "/certificates/aws-ml-foundations.jpg",
+      pdfPath: "/certificates/aws-ml-foundations.pdf",
+      verifyUrl: "https://www.credly.com/go/PPwbsHRd",
+      verifyLabel: "Credly badge",
+    },
+    {
+      title: "Generative AI Foundations",
+      issuer: "Pearson · Certiport",
+      meta: "Critical Career Skills · Mindstone",
+      issued: "Aug 2026",
+      credentialId: "h467-4wEr",
+      imagePath: "/certificates/pearson-genai-foundations.jpg",
+      pdfPath: "/certificates/pearson-genai-foundations.pdf",
+      verifyUrl: "https://verify.certiport.com",
+      verifyLabel: "Verify",
+    },
+    {
       title: "Generative AI Hackathon & X Campus",
+      issuer: "Hackathon & Innovation Program",
       meta: "Participant · Applied AI Prototyping",
     },
-    {
-      title: "AWS Academy Machine Learning Foundations",
-      meta: "Completed Course",
-    },
-    {
-      title: "Python Institute / OpenEDG",
-      meta: "Completed Python Programming Modules",
-    },
-  ],
+  ] satisfies CertificationItem[],
 
   education: [
     {
@@ -301,6 +327,6 @@ export const portfolioData = {
         "https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg",
     },
     { label: "Consumer Tech & Gadgets", type: "icon", icon: "tech" },
-    { label: "EV Technology", type: "icon", icon: "ev" },
+    { label: "Automotive technology", type: "icon", icon: "ev" },
   ] as const,
 } as const;

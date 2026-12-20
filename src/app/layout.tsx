@@ -1,11 +1,24 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { IBM_Plex_Mono, Plus_Jakarta_Sans, Unbounded } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const unbounded = Unbounded({
+  subsets: ["latin"],
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -13,7 +26,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://jirameth26.github.io"),
   title: "Jirameth Juikumjorn — Computer Science & ML Portfolio",
   description:
-    "Portfolio of Jirameth Juikumjorn, Computer Science student at RMUTT focused on Machine Learning, model training, and software development.",
+    "Portfolio of Jirameth Juikumjorn, third-year Computer Science student at RMUTT focused on Machine Learning, model training, and software development.",
   openGraph: {
     type: "website",
     url: "https://jirameth26.github.io",
@@ -45,8 +58,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} scroll-smooth`}>
-      <body className="antialiased bg-[#F5F5F7] text-[#1D1D1F] selection:bg-[#1B365D]/15 selection:text-[#1B365D]">
+    <html
+      lang="en"
+      className={`${plusJakartaSans.variable} ${ibmPlexMono.variable} ${unbounded.variable} scroll-smooth`}
+    >
+      <body className="antialiased bg-[#04060b] text-[#ffffff] selection:bg-[#1B365D] selection:text-[#ffffff]">
         {children}
       </body>
     </html>

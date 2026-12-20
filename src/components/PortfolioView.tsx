@@ -1006,9 +1006,9 @@ export default function PortfolioView() {
                     data-delay="80"
                     className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12"
                   >
-                    {/* Visual Column (macOS Browser Window Frame) */}
+                    {/* Visual Column (mobile: always below title/copy; desktop: alternating zig-zag) */}
                     <div
-                      className={`lg:col-span-6 ${
+                      className={`order-2 lg:col-span-6 ${
                         visualFirst ? "lg:order-1" : "lg:order-2"
                       }`}
                     >
@@ -1036,9 +1036,9 @@ export default function PortfolioView() {
                       </div>
                     </div>
 
-                    {/* Copy & Actions Column */}
+                    {/* Copy & Actions Column (mobile: always above image; desktop: alternating zig-zag) */}
                     <div
-                      className={`lg:col-span-6 ${
+                      className={`order-1 lg:col-span-6 ${
                         visualFirst ? "lg:order-2" : "lg:order-1"
                       }`}
                     >
@@ -1316,12 +1316,9 @@ export default function PortfolioView() {
                   data-delay={String(index * 110)}
                   className="grid grid-cols-1 gap-4 md:grid-cols-[200px_48px_1fr] md:items-start md:gap-0"
                 >
-                  {/* Left Rail: Period + Logo */}
-                  <div className="flex items-center gap-3 md:flex-col md:items-end md:pr-5 md:pt-2 md:text-right">
-                    <span className="font-mono-meta whitespace-nowrap text-[13px] font-medium text-[#82b4f8]">
-                      {edu.period}
-                    </span>
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-white p-1.5 shadow-sm">
+                  {/* Left Rail: Mobile [Logo + Period], Desktop [Period above Logo right-aligned] */}
+                  <div className="flex items-center gap-3 md:flex-col-reverse md:items-end md:pr-5 md:pt-2 md:text-right">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-white p-1.5 shadow-sm md:h-12 md:w-12">
                       <img
                         src={edu.logo}
                         alt={edu.institution}
@@ -1330,6 +1327,9 @@ export default function PortfolioView() {
                         className="h-full w-full object-contain"
                       />
                     </div>
+                    <span className="font-mono-meta whitespace-nowrap text-[13px] font-medium text-[#82b4f8]">
+                      {edu.period}
+                    </span>
                   </div>
 
                   {/* Center Rail: Timeline Node Dot */}
@@ -1545,14 +1545,14 @@ export default function PortfolioView() {
                             {/* Stadium Cheer Easter Egg on Hover with Haaland Face */}
                             <span
                               aria-hidden="true"
-                              className="haaland-cheer font-mono-meta absolute -top-5 left-1/2 z-20 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#6cabdd]/65 bg-[#0b1f38]/95 py-0.5 pl-1 pr-2.5 text-[11px] font-bold tracking-[0.06em] text-[#99d6ff] shadow-[0_8px_22px_rgba(108,171,221,0.45)]"
+                              className="haaland-cheer absolute -top-6 left-1/2 z-20 inline-flex w-max items-center gap-1.5 whitespace-nowrap rounded-full border border-[#6cabdd]/65 bg-[#0b1f38]/95 py-1 pl-1.5 pr-3.5 text-[11px] font-bold tracking-[0.02em] text-[#99d6ff] shadow-[0_8px_22px_rgba(108,171,221,0.45)]"
                             >
                               <img
                                 src="/logos/haaland.avif"
                                 alt=""
                                 loading="lazy"
                                 decoding="async"
-                                className="h-5 w-5 rounded-full border border-[#99d6ff]/60 object-cover object-top"
+                                className="h-5 w-5 shrink-0 rounded-full border border-[#99d6ff]/60 object-cover object-top"
                               />
                               <span>HAALAND!!!</span>
                             </span>
